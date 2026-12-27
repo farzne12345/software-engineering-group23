@@ -1,0 +1,83 @@
+body {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+}
+
+/* افکت گرادیان پویا در پس‌زمینه */
+.bg-mesh {
+  background-color: #f8fafc;
+  background-image: 
+    radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+    radial-gradient(at 90% 0%, rgba(168, 85, 247, 0.06) 0px, transparent 50%),
+    radial-gradient(at 50% 90%, rgba(59, 130, 246, 0.06) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* کارت گلس‌مورفیسم */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+[hidden] { display: none !important; }
+input, textarea { min-width: 0; }
+button:focus-visible { outline: 3px solid #818cf8; outline-offset: 4px; }
+button:disabled { opacity: .6; cursor: wait; transform: none; }
+.task-card { animation: arrive .3s ease-out; overflow-wrap: anywhere; }
+@keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* سفارشی‌سازی اسکرول‌بار */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* انیمیشن پالس نرم */
+@keyframes badgeGlow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.15); }
+}
+.badge-pulse {
+  animation: badgeGlow 2s infinite ease-in-out;
+}
+
+/* ---- Task actions ---- */
+.task-card.glass-card { transition: padding .35s ease, height .35s ease, margin .35s ease, background-color .3s ease, border-color .3s ease, box-shadow .2s ease, opacity .3s ease, transform .3s ease; }
+.task-card.is-done { padding-top: .875rem; padding-bottom: .875rem; background-color: rgba(236, 253, 245, .85); border-color: rgba(167, 243, 208, .9); }
+.task-card.is-removing { opacity: 0; transform: scale(.96); }
+.task-top { transition: margin .35s ease; }
+.task-card.is-done .task-top { margin-bottom: .5rem; }
+.task-title { transition: color .3s ease; }
+.task-card.is-done .task-title { color: #94a3b8; text-decoration: line-through; text-decoration-color: #10b981; text-decoration-thickness: 2px; }
+.task-collapse { display: grid; grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows .35s ease, opacity .25s ease, visibility 0s; }
+.task-collapse > div { overflow: hidden; min-height: 0; }
+.task-card.is-done .task-collapse { grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .35s ease, opacity .25s ease, visibility 0s .35s; }
+
+.task-btn { width: 2.5rem; height: 2.5rem; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid transparent; cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .15s ease; }
+.task-btn svg { width: 1.25rem; height: 1.25rem; }
+.task-btn:active:not(:disabled) { transform: scale(.92); }
+.task-btn--done { color: #059669; background: #ecfdf5; border-color: #a7f3d0; }
+.task-btn--done:hover:not(:disabled) { color: #fff; background: #10b981; border-color: #10b981; box-shadow: 0 6px 16px rgba(16, 185, 129, .35); }
+.task-btn--undo { color: #64748b; background: #f1f5f9; border-color: #e2e8f0; }
+.task-btn--undo:hover:not(:disabled) { color: #e11d48; background: #fff1f2; border-color: #fecdd3; }
+.task-btn--edit { color: #94a3b8; }
+.task-btn--edit:hover:not(:disabled) { color: #4f46e5; background: #eef2ff; border-color: #c7d2fe; }
+.task-btn--delete { color: #94a3b8; }
+.task-btn--delete:hover:not(:disabled) { color: #e11d48; background: #fff1f2; border-color: #fecdd3; }
+.task-btn--confirm { width: auto; padding: 0 .875rem; font-size: .75rem; font-weight: 700; color: #fff; background: #e11d48; border-color: #e11d48; white-space: nowrap; }
+
+.btn-pop { animation: btnPop .4s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes btnPop { from { transform: scale(.7); } to { transform: scale(1); } }
+.icon-draw path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: iconDraw .35s .05s ease forwards; }
+@keyframes iconDraw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .icon-draw path { stroke-dasharray: none; stroke-dashoffset: 0; } }
